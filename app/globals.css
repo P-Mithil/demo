@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 140 50% 96%; /* Mint Green */
+    --foreground: 270 50% 10%; /* Dark Purple Text */
+    
+    --card: 0 0% 100%;
+    --card-foreground: 270 50% 10%;
+ 
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 50% 10%;
+ 
+    --primary: 340 100% 70%; /* Soft Pink */
+    --primary-foreground: 270 50% 10%;
+ 
+    --secondary: 140 30% 90%;
+    --secondary-foreground: 270 50% 10%;
+ 
+    --muted: 140 20% 90%;
+    --muted-foreground: 270 20% 40%;
+ 
+    --accent: 140 40% 92%;
+    --accent-foreground: 270 50% 10%;
+ 
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 270 20% 90%;
+    --input: 270 20% 90%;
+    --ring: 270 50% 40%;
+ 
+    --radius: 1rem;
+  }
+ 
+  .dark {
+    /* Main Background: #1E0F2F / #12001F */
+    /* Approx HSV for #1E0F2F is 268°, 68%, 18% */
+    --background: 268 52% 12%; 
+    --foreground: 0 0% 98%;
+ 
+    /* Cards: #2A1840 */
+    --card: 268 45% 17%;
+    --card-foreground: 0 0% 98%;
+ 
+    --popover: 268 45% 17%;
+    --popover-foreground: 0 0% 98%;
+    
+    /* Accent Pink/Red: #FF6B6B */
+    --primary: 0 100% 71%; 
+    --primary-foreground: 0 0% 100%;
+ 
+    --secondary: 268 30% 25%;
+    --secondary-foreground: 0 0% 98%;
+ 
+    --muted: 268 30% 25%;
+    --muted-foreground: 268 10% 70%;
+ 
+    --accent: 268 30% 25%;
+    --accent-foreground: 0 0% 98%;
+ 
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+ 
+    --border: 268 30% 25%;
+    --input: 268 30% 25%;
+    --ring: 0 100% 71%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom Scrollbar for that modern feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-white/20;
+}
+
+/* Gradient Text Utilities */
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-purple-400;
+}
+
+/* Smooth transitions */
+* {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
